@@ -25,6 +25,12 @@
         <Key ID="STR_hoa_sling_hideSlungItems_tooltip">
             <English>Hides your slung helmet.</English>
         </Key>
+        <Key ID="STR_hoa_sling_persistentToggleHide_name">
+            <English>Persistent Toggle Hide Action</English>
+        </Key>
+        <Key ID="STR_hoa_sling_persistentToggleHide_tooltip">
+            <English>If enabled, the "Hide Slung Items" action will keep items hidden between slings. If disabled, items will be hidden according to their config.</English>
+        </Key>
         <Key ID="STR_hoa_sling_position_belt">
             <English>Belt</English>
         </Key>
