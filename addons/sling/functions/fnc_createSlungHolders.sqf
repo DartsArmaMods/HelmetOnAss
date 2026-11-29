@@ -55,11 +55,11 @@ private _groundholdersToHide = switch (true) do {
         [[], _groundholders] select (_trackedItems getOrDefault [_slungItems param [0, ""], false]);
     };
     case (GVAR(persistentToggleHide) && _unit getVariable [VAR_HIDE_SLUNG_HOLDERS, false]): {
-        // If player sets it to hide the slung items (and setting is disabled), always hide everything
+        // Always hide everything if set
         _groundholders;
     };
     default {
-        // Hide items that are configured to hide on sling
+        // Hide items based on config
         _groundHolders select {
             (_slungItems select 0) call FUNC(getSlingParams) select 1
         };
