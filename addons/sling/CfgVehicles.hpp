@@ -17,46 +17,59 @@ class CfgVehicles {
 
                     class hoa_slingItems_helmet {
                         displayName = CSTRING(slingItems_helmet_name);
-                        condition = "true";
+                        condition = QGVAR(enableAction_slingItems_helmet);
                         statement = QUOTE([ARR_2(_player,SLING_MODE_HELMET)] call FUNC(slingItems));
                         exceptions[] = {ACTION_EXCEPTIONS};
                     };
                     class hoa_slingItems_helmetNVG: hoa_slingItems_helmet {
                         displayName = CSTRING(slingItems_helmetNVG_name);
+                        condition = QGVAR(enableAction_slingItems_helmetNVG);
                         statement = QUOTE([ARR_2(_player,SLING_MODE_HELMET_NVG)] call FUNC(slingItems));
                     };
                     class hoa_slingItems_helmetFacewear: hoa_slingItems_helmet {
                         displayName = CSTRING(slingItems_helmetFacewear_name);
+                        condition = QGVAR(enableAction_slingItems_helmetFacewear);
                         statement = QUOTE([ARR_2(_player,SLING_MODE_HELMET_FACEWEAR)] call FUNC(slingItems));
+                    };
+                    class hoa_slingItems_nvg: hoa_slingItems_helmet {
+                        displayName = CSTRING(slingItems_nvg_name);
+                        condition = QGVAR(enableAction_slingItems_nvg);
+                        statement = QUOTE([ARR_2(_player,SLING_MODE_NVG)] call FUNC(slingItems));
+                    };
+                    class hoa_slingItems_facewear: hoa_slingItems_helmet {
+                        displayName = CSTRING(slingItems_facewear_name);
+                        condition = QGVAR(enableAction_slingItems_facewear);
+                        statement = QUOTE([ARR_2(_player,SLING_MODE_FACEWEAR)] call FUNC(slingItems));
                     };
                     class hoa_slingItems_all: hoa_slingItems_helmet {
                         displayName = CSTRING(slingItems_all_name);
+                        condition = QGVAR(enableAction_slingItems_all);
                         statement = QUOTE([ARR_2(_player,SLING_MODE_ALL)] call FUNC(slingItems));
                     };
                 };
 
                 class hoa_unslingItems {
                     displayName = CSTRING(unslingItems_name);
-                    condition = QUOTE(_player call FUNC(canUnslingItems));
+                    condition = QUOTE(GVAR(enableAction_unslingItems) && { _player call FUNC(canUnslingItems) });
                     statement = QUOTE(_player call FUNC(unslingItems));
                     exceptions[] = {ACTION_EXCEPTIONS};
                 };
 
                 class hoa_swapSlungItems: hoa_unslingItems {
                     displayName = CSTRING(swapSlungItems_name);
-                    condition = QUOTE(_player call FUNC(canSwapSlungItems));
+                    condition = QUOTE(GVAR(enableAction_swapSlungItems) && { _player call FUNC(canSwapSlungItems) });
                     statement = QUOTE(_player call FUNC(swapSlungItems));
                 };
 
                 class hoa_hideSlungItems: hoa_unslingItems {
                     displayName = CSTRING(hideSlungItems_name);
-                    condition = QUOTE(_player call FUNC(canHideSlungItems));
+                    condition = QUOTE(GVAR(enableAction_hideSlungItems) && { _player call FUNC(canHideSlungItems) });
                     statement = QUOTE(_player call FUNC(hideSlungItems));
                 };
 
                 class hoa_unhideSlungItems: hoa_unslingItems {
                     displayName = CSTRING(unhideSlungItems_name);
-                    condition = QUOTE(_player call FUNC(canUnhideSlungItems));
+                    condition = QUOTE(GVAR(enableAction_unhideSlungItems) && { _player call FUNC(canUnhideSlungItems) });
                     statement = QUOTE([ARR_2(_player,false)] call FUNC(hideSlungItems));
                 };
             };
