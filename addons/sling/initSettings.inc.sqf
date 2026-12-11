@@ -23,3 +23,9 @@
     [LSTRING(trackHiddenItems_name), LSTRING(trackHiddenItems_tooltip)],
     _category, false
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(persistentToggleHide), "CHECKBOX",
+    [LSTRING(persistentToggleHide_name), LSTRING(persistentToggleHide_tooltip)],
+    _category, true
+] call CBA_fnc_addSetting;

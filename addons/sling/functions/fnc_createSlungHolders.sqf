@@ -49,17 +49,17 @@ _unit setVariable [VAR_SLUNG_HOLDERS, _groundholders, true];
 [_unit, _slingParams] call FUNC(repositionSlungHolders);
 
 private _groundholdersToHide = switch (true) do {
-    case (_unit == ace_player && GVAR(trackHiddenItems)): {
+    case (GVAR(trackHiddenItems) && _unit == ace_player): {
         // Hide items based on user data
         private _trackedItems = profileNamespace getVariable [QGVAR(trackedHiddenItems), createHashMap];
         [[], _groundholders] select (_trackedItems getOrDefault [_slungItems param [0, ""], false]);
     };
-    case (_unit getVariable [VAR_HIDE_SLUNG_HOLDERS, false]): {
-        // If player sets it to hide the slung items (and setting is disabled), always hide everything
+    case (GVAR(persistentToggleHide) && _unit getVariable [VAR_HIDE_SLUNG_HOLDERS, false]): {
+        // Always hide everything if set
         _groundholders;
     };
     default {
-        // Hide items that are configured to hide on sling
+        // Hide items based on config
         _groundHolders select {
             (_slungItems select 0) call FUNC(getSlingParams) select 1
         };
