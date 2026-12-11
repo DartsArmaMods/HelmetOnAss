@@ -40,6 +40,8 @@ private _items = switch (_mode) do {
     case SLING_MODE_HELMET_NVG: { [headgear _unit, hmd _unit] };
     case SLING_MODE_HELMET_FACEWEAR: { [headgear _unit, goggles _unit] };
     case SLING_MODE_ALL: { [headgear _unit, hmd _unit, goggles _unit] };
+    case SLING_MODE_NVG: { [hmd _unit] };
+    case SLING_MODE_FACEWEAR: { [goggles _unit] };
     default {
         [headgear _unit, hmd _unit, goggles _unit] select { (_x call FUNC(getSlingParams)) select 0 };
     };
