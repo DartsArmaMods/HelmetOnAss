@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="HelmetOnAss">
     <Package name="Sling">
+        <Key ID="STR_hoa_sling_aceActions">
+            <English>Sling ACE Actions</English>
+        </Key>
+        <Key ID="STR_hoa_sling_aceActions_tooltip">
+            <English>Shows or hides the '%1' ACE action</English>
+        </Key>
         <Key ID="STR_hoa_sling_couldntFit">
             <English>Some items couldn't fit into your inventory, check the ground or nearby vehicles</English>
         </Key>
@@ -49,6 +55,12 @@
         <Key ID="STR_hoa_sling_slingItems_all_tooltip">
             <English>Slings your helmet, nvgs, and facewear.</English>
         </Key>
+        <Key ID="STR_hoa_sling_slingItems_facewear_name">
+            <English>Sling Items (Facewear)</English>
+        </Key>
+        <Key ID="STR_hoa_sling_slingItems_facewear_tooltip">
+            <English>Slings your facewear.</English>
+        </Key>
         <Key ID="STR_hoa_sling_slingItems_helmetFacewear_name">
             <English>Sling Items (Helmet + Facewear)</English>
         </Key>
@@ -69,6 +81,12 @@
         </Key>
         <Key ID="STR_hoa_sling_slingItems_name">
             <English>Sling Items</English>
+        </Key>
+        <Key ID="STR_hoa_sling_slingItems_nvg_name">
+            <English>Sling Items (NVG)</English>
+        </Key>
+        <Key ID="STR_hoa_sling_slingItems_nvg_tooltip">
+            <English>Slings your NVGs.</English>
         </Key>
         <Key ID="STR_hoa_sling_slingItems_tooltip">
             <English>Slings your helmet, facewear, and nvg based on their configuration.</English>

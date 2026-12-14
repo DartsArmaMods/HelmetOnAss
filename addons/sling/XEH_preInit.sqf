@@ -5,6 +5,7 @@ PREP_RECOMPILE_START;
 PREP_RECOMPILE_END;
 
 private _category = [QUOTE(MOD_NAME), LLSTRING(displayName)];
+private _actionsCategory = [QUOTE(MOD_NAME), LLSTRING(aceActions)];
 
 GVAR(slingCache) = createHashMap; // Hashamp of helmets, nvgs, and facewear and whether they should sling with the helmet and hidden when slung
 

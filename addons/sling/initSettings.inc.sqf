@@ -29,3 +29,24 @@
     [LSTRING(persistentToggleHide_name), LSTRING(persistentToggleHide_tooltip)],
     _category, true
 ] call CBA_fnc_addSetting;
+
+{
+    _x params ["_action", ["_default", true]];
+    private _name = localize format [LSTRING(%1_name), _action];
+    [
+        format [QGVAR(enableAction_%1), _action], "CHECKBOX",
+        [_name, format [LLSTRING(aceActions_tooltip), _name]],
+        _actionsCategory, _default
+    ] call CBA_fnc_addSetting;
+} forEach [
+    "slingItems_helmet",
+    "slingItems_helmetNVG",
+    "slingItems_helmetFacewear",
+    "slingItems_all",
+    ["slingItems_nvg", false],
+    ["slingItems_facewear", false],
+    "unslingItems",
+    "swapSlungItems",
+    "hideSlungItems",
+    "unhideSlungItems"
+];

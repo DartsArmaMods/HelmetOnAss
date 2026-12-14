@@ -46,6 +46,24 @@
 ] call CBA_fnc_addKeybind;
 
 [
+    _category, QGVAR(key_slingItems_nvg),
+    [LSTRING(slingItems_nvg_name), LSTRING(slingItems_nvg_tooltip)], {
+        if (ace_player call FUNC(canSlingItems)) then {
+            [ace_player, SLING_MODE_NVG] call FUNC(slingItems);
+        };
+    }
+] call CBA_fnc_addKeybind;
+
+[
+    _category, QGVAR(key_slingItems_facewear),
+    [LSTRING(slingItems_facewear_name), LSTRING(slingItems_facewear_tooltip)], {
+        if (ace_player call FUNC(canSlingItems)) then {
+            [ace_player, SLING_MODE_FACEWEAR] call FUNC(slingItems);
+        };
+    }
+] call CBA_fnc_addKeybind;
+
+[
     _category, QGVAR(key_unslingItems),
     [LSTRING(unslingItems_name), LSTRING(unslingItems_tooltip)], {
         if (ace_player call FUNC(canUnslingItems)) then {
