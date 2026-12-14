@@ -80,7 +80,9 @@ def main() -> None:
                    f"{error_count} errors detected and must be fixed")
         return
 
-    if not "--skip-release" in sys.argv:
+    if "--publish" in sys.argv:
+        subprocess.run(["hemtt", "publish"])
+    else:
         subprocess.run(["hemtt", "release"])
 
 
