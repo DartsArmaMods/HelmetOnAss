@@ -155,6 +155,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release from [@DartRuffian]
 
+[2.1.2]: https://github.com/DartsArmaMods/HelmetOnAss/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/DartsArmaMods/HelmetOnAss/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/DartsArmaMods/HelmetOnAss/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/DartsArmaMods/HelmetOnAss/compare/v1.1.7...v2.0.0
